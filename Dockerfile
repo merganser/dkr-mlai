@@ -3,6 +3,9 @@ FROM ubuntu:22.04
 # Define the version of Python to install as an argument
 ARG PYVER="3.11"
 
+ARG GITUN="merganser"
+ARG GITEMAIL="rmead.rm@gmail.com"
+
 # prevent timezone prompt for python install
 # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 ENV TZ=US/Eastern \
@@ -37,3 +40,13 @@ RUN apt-get install -y gcc python$PYVER-dev && \
     notebook
 
 RUN pip3 install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+
+# Optionally install and configure Git
+# Note: Modify your username and email
+#       with the ARGs in this DockerFile
+RUN apt-get install -y git-all
+
+# Configure git
+RUN git config --global user.name "$GITUN" &&\
+    git config --global user.email $GITEMAIL &&\
+    git config --global init.defaultBranch main
